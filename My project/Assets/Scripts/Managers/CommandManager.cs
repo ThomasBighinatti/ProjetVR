@@ -27,19 +27,17 @@ public class CommandManager : MonoBehaviour
     {
         CreateCommand();
     }
+    
 
-    private void Update()
+    public void TryEndCommand()
     {
-        if (Input.GetKeyDown(KeyCode.Space))
+        if (ValidateCommand())
         {
-            if (ValidateCommand())
-            {
-                commandText.text = "La commande est bonne !";
-            }
-            else
-            {
-                commandText.text = "Commande ratée...";
-            }
+            commandText.text = "La commande est bonne !";
+        }
+        else
+        {
+            commandText.text = "Commande ratée...";
         }
     }
 
