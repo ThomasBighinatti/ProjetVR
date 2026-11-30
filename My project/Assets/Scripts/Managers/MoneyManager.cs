@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 
 public class MoneyManager : MonoBehaviour
@@ -10,10 +11,34 @@ public class MoneyManager : MonoBehaviour
             Destroy(this);
         Instance = this;
     }
+
+    [SerializeField] private TMP_Text moneyText;
+
+    private int moneyGainPerDay;
+    private int moneyLosePerDay;
+
+    private int _oldMoney;
     private int _money;
+    public int money
+    {
+        get => _money;
+        set
+        {
+            if (_money < value)
+            {
+                moneyGainPerDay += value - _money;
+            }
+            else
+            {
+                moneyLosePerDay += value - _money;
+            }
+            _money = value;
+            moneyText.text = "Argent : " + _money;
+        }
+    }
     
-    public void AddMoney(int amount) => _money += amount;
-    public void RemoveMoney(int amount) => _money -= amount;
-    public void SetMoney(int amount) => _money = amount;
+    public void AddMoney(int amount) => money += amount;
+    public void RemoveMoney(int amount) => money -= amount;
+    public void SetMoney(int amount) => money = amount;
     
 }
