@@ -17,10 +17,10 @@ public class CartonManager : MonoBehaviour
     [SerializeField] private Transform restPoint; // endroit ou la box s'arrete
     [SerializeField] private Transform endPoint;
     [SerializeField] private float speed = 1f;
-    [SerializeField] private int rewardPerBox = 10;
 
     private ObjectPool<GameObject> _pool;
     public GameObject currentBox;
+    private Carton currentBoxScript;
     private bool _isBusy;
 
     private void Awake()
@@ -67,7 +67,11 @@ public class CartonManager : MonoBehaviour
         return box;
     }
 
-    public void DespawnBox(GameObject box) => _pool.Release(box);
+    public void DespawnBox(GameObject box)
+    {
+        currentBox.GetComponentInChildren<Carton>().RemoveObjectsFromCarton();
+        _pool.Release(box);
+    } 
     
     public void OnButtonPressed() //la c'est a toi de faire jewbuzz
     {
@@ -84,7 +88,6 @@ public class CartonManager : MonoBehaviour
         yield return MoveBox(currentBox, endPoint.position);
         
         DespawnBox(currentBox);
-        //MoneyManager.Instance.AddMoney(rewardPerBox); 
         
         currentBox = SpawnBox(spawnPoint.position);
         yield return MoveBox(currentBox, restPoint.position);
