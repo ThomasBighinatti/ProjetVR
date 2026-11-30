@@ -17,7 +17,6 @@ public class CartonManager : MonoBehaviour
     [SerializeField] private Transform restPoint; // endroit ou la box s'arrete
     [SerializeField] private Transform endPoint;
     [SerializeField] private float speed = 1f;
-    [SerializeField] private int rewardPerBox = 10;
 
     private ObjectPool<GameObject> _pool;
     public GameObject currentBox;
@@ -89,7 +88,6 @@ public class CartonManager : MonoBehaviour
         yield return MoveBox(currentBox, endPoint.position);
         
         DespawnBox(currentBox);
-        //MoneyManager.Instance.AddMoney(rewardPerBox); 
         
         currentBox = SpawnBox(spawnPoint.position);
         yield return MoveBox(currentBox, restPoint.position);

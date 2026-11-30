@@ -36,6 +36,7 @@ public class CommandManager : MonoBehaviour
     {
         if (ValidateCommand())
         {
+            MoneyManager.Instance.AddMoney(currentCommand.totalCommandprofit);
             commandText.text = "La commande est bonne !";
         }
         else
