@@ -21,6 +21,7 @@ public class CartonManager : MonoBehaviour
 
     private ObjectPool<GameObject> _pool;
     public GameObject currentBox;
+    private Carton currentBoxScript;
     private bool _isBusy;
 
     private void Awake()
@@ -67,7 +68,11 @@ public class CartonManager : MonoBehaviour
         return box;
     }
 
-    public void DespawnBox(GameObject box) => _pool.Release(box);
+    public void DespawnBox(GameObject box)
+    {
+        currentBox.GetComponentInChildren<Carton>().RemoveObjectsFromCarton();
+        _pool.Release(box);
+    } 
     
     public void OnButtonPressed() //la c'est a toi de faire jewbuzz
     {

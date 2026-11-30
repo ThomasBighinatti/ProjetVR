@@ -13,10 +13,11 @@ public class Carton : MonoBehaviour
 
     public state currentState;
 
-    [SerializeField] private Dictionary<ObjectData.Type, int> listTypeObjectCommand = new Dictionary<ObjectData.Type, int>();
-    [SerializeField] private Dictionary<ObjectData.Type, int> listTypeObjectSecurity = new Dictionary<ObjectData.Type, int>();
+    private Dictionary<ObjectData.Type, int> listTypeObjectCommand = new Dictionary<ObjectData.Type, int>();
+    private Dictionary<ObjectData.Type, int> listTypeObjectSecurity = new Dictionary<ObjectData.Type, int>();
 
-    [SerializeField] public Dictionary<string , int> listObjectInCarton = new Dictionary<string, int>();
+    public Dictionary<string , int> listObjectInCarton = new Dictionary<string, int>();
+    private List<GameObject> listRefObjectInCarton = new List<GameObject>();
     
     
     
@@ -28,7 +29,6 @@ public class Carton : MonoBehaviour
         
         if (sellingObject != null)
         {
-            Debug.Log("Détection objet a vendre");
             if (!listObjectInCarton.ContainsKey(sellingObject.objectData.objectID))
             {
                 listObjectInCarton.Add(sellingObject.objectData.objectID, 0);
@@ -43,21 +43,19 @@ public class Carton : MonoBehaviour
 
                 listTypeObjectCommand[type]++;
             }
-            Debug.Log(String.Join(",",listTypeObjectCommand));
-            Debug.Log(String.Join(",",listObjectInCarton));
+            listRefObjectInCarton.Add(other.gameObject);
 
         }
         if (securityObject != null)
         {
-            Debug.Log("Détection objet de sécurité");
             if (!listTypeObjectSecurity.ContainsKey(securityObject.objectData.types[0]))
             {
                 listTypeObjectSecurity.Add(securityObject.objectData.types[0],0);
             }
             listTypeObjectSecurity[securityObject.objectData.types[0]]++;
-            Debug.Log(String.Join(",",listTypeObjectSecurity));
+            
+            listRefObjectInCarton.Add(other.gameObject);
         }
-        
     }
 
     private void OnTriggerExit(Collider other)
@@ -68,7 +66,6 @@ public class Carton : MonoBehaviour
         
         if (sellingObject != null)
         {
-            Debug.Log("Détection objet a vendre");
             listObjectInCarton[sellingObject.objectData.objectID]--;
             if (listObjectInCarton[sellingObject.objectData.objectID] <= 0)
             {
@@ -82,19 +79,25 @@ public class Carton : MonoBehaviour
                     listTypeObjectCommand.Remove(type);
                 }
             }
-            Debug.Log(String.Join(",",listTypeObjectCommand));
-            Debug.Log(String.Join(",",listObjectInCarton));
 
+            if (listRefObjectInCarton.Contains(other.gameObject))
+            {
+                listRefObjectInCarton.Remove(other.gameObject);
+            }
+            
         }
         if (securityObject != null)
         {
-            Debug.Log("Détection objet de sécurité");
             listTypeObjectSecurity[securityObject.objectData.types[0]]--;
             if (listTypeObjectSecurity[securityObject.objectData.types[0]] <= 0)
             {
                 listTypeObjectSecurity.Remove(securityObject.objectData.types[0]);
             }
-            Debug.Log(String.Join(",",listTypeObjectSecurity));
+            
+            if (listRefObjectInCarton.Contains(other.gameObject))
+            {
+                listRefObjectInCarton.Remove(other.gameObject);
+            }
         }
     }
 
@@ -104,5 +107,18 @@ public class Carton : MonoBehaviour
         var securityKeys = new HashSet<ObjectData.Type>(listTypeObjectSecurity.Keys);
 
         return commandKeys.SetEquals(securityKeys);
+    }
+
+    public void RemoveObjectsFromCarton()
+    {
+        foreach (var objects in listRefObjectInCarton)
+        {
+           Destroy(objects); 
+        }
+
+        listRefObjectInCarton = new List<GameObject>();
+        listObjectInCarton = new Dictionary<string, int>();
+        listTypeObjectCommand = new Dictionary<ObjectData.Type, int>();
+        listTypeObjectSecurity = new Dictionary<ObjectData.Type, int>();
     }
 }

@@ -1653,6 +1653,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9eeb54b360f401344909d4fcb98755ac, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CommandManager
+  waitForNextCommandTime: 1
   listPossibleObjects:
   - {fileID: 11400000, guid: a6af2dda49ebc4841ada35dae9e3117f, type: 2}
   - {fileID: 11400000, guid: 24d56edbdcb2fb04393e282617e1fa26, type: 2}
@@ -4588,9 +4589,37 @@ PrefabInstance:
     m_TransformParent: {fileID: 697345231}
     m_Modifications:
     - target: {fileID: 77413322427485250, guid: 618b1295fa9b1c44f8f4be7d166d1d22, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 77413322427485250, guid: 618b1295fa9b1c44f8f4be7d166d1d22, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[2].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 77413322427485250, guid: 618b1295fa9b1c44f8f4be7d166d1d22, type: 3}
       propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
       objectReference: {fileID: 987910591}
+    - target: {fileID: 77413322427485250, guid: 618b1295fa9b1c44f8f4be7d166d1d22, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[2].m_Target
+      value: 
+      objectReference: {fileID: 1297064835}
+    - target: {fileID: 77413322427485250, guid: 618b1295fa9b1c44f8f4be7d166d1d22, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[2].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 77413322427485250, guid: 618b1295fa9b1c44f8f4be7d166d1d22, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
+      value: OnButtonPressed
+      objectReference: {fileID: 0}
+    - target: {fileID: 77413322427485250, guid: 618b1295fa9b1c44f8f4be7d166d1d22, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[2].m_TargetAssemblyTypeName
+      value: CartonManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 77413322427485250, guid: 618b1295fa9b1c44f8f4be7d166d1d22, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 5245951994341009969, guid: 618b1295fa9b1c44f8f4be7d166d1d22, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.038

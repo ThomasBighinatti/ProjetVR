@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using NUnit.Framework;
 using TMPro;
@@ -17,6 +18,8 @@ public class CommandManager : MonoBehaviour
         }
         instance = this; 
     }
+
+    [SerializeField] private float waitForNextCommandTime = 1f;
 
     [SerializeField] private List<ObjectData> listPossibleObjects;
     public TMP_Text commandText;
@@ -39,6 +42,16 @@ public class CommandManager : MonoBehaviour
         {
             commandText.text = "Commande ratée...";
         }
+
+        StartCoroutine(WaitForNextCommand());
+        
+    }
+
+    private IEnumerator WaitForNextCommand()
+    {
+        yield return new WaitForSeconds(waitForNextCommandTime);
+        commandText.text = "";
+        CreateCommand();
     }
 
     public void CreateCommand()
