@@ -73,9 +73,10 @@ public class CartonManager : MonoBehaviour
         _pool.Release(box);
     } 
     
-    public void OnButtonPressed() //la c'est a toi de faire jewbuzz
+    public void OnButtonPressed()
     {
         if (_isBusy) return;
+        if (!GameManager.Instance._isPlaying) return; //fait rien si la journée est finie
         StartCoroutine(CycleRoutine());
     }
     

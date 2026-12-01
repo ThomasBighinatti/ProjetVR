@@ -3,17 +3,17 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
-    public static GameManager instance;
+    public static GameManager Instance;
 
     private void Awake()
     {
-        if (instance != null)
+        if (Instance != null)
         {
             Destroy(this);
             return;
         }
 
-        instance = this;
+        Instance = this;
     }
     private int _currentDay;
     private int _dailyMoneyWon;
@@ -22,7 +22,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private float _dayLength = 180f;
     private float _timer;
 
-    private bool _isPlaying;
+    public bool _isPlaying;
     
     private void Start()
     {
@@ -61,5 +61,7 @@ public class GameManager : MonoBehaviour
             EndDay();
         }
     }
+    
+    
     
 }
