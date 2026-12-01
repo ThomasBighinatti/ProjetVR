@@ -463,7 +463,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5b4571cf670cbd45ab25fc7d84c3efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  objectToSpawn: {fileID: 0}
+  objectToSpawn: {fileID: 1286626695769430586, guid: 56fe0e79bbd817d41a5a67dda34c828a, type: 3}
+  posToSpawn: {fileID: 1001393078}
 --- !u!1 &1573534538
 GameObject:
   m_ObjectHideFlags: 0
