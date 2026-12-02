@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
@@ -18,15 +19,16 @@ public class GameManager : MonoBehaviour
     private int _currentDay;
     private int _dailyMoneyWon;
     private int _dailyMoneyLost;
-    private int _dayTotalMoney;
+    private int _dayTotalMoney; //les 3 a afficher a la fin du jour
     [SerializeField] private float _dayLength = 180f;
+    [SerializeField] private TMP_Text _timerText;
     private float _timer;
 
     public bool _isPlaying;
     
     private void Start()
     {
-        _timer = 0f;
+        _timer = _dayLength;
         _isPlaying = false;
     }
 
@@ -40,7 +42,7 @@ public class GameManager : MonoBehaviour
         _dailyMoneyWon = 0;
         _dailyMoneyLost = 0;
         _dayTotalMoney = 0;
-        _timer = 0f;
+        _timer = _dayLength;
         _currentDay += 1;
         _isPlaying = true;
     }
@@ -53,9 +55,9 @@ public class GameManager : MonoBehaviour
         if (!_isPlaying)
             return;
         
-        _timer += Time.deltaTime;
-
-        if (_timer > _dayLength)
+        _timer -= Time.deltaTime;
+        _timerText.text = _timer.ToString("F0") + " Secondes restantes";
+        if (_timer < 0f)
         {
             Debug.Log("Time out!");
             EndDay();
