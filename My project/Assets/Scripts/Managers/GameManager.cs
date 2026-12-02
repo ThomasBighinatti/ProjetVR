@@ -17,9 +17,6 @@ public class GameManager : MonoBehaviour
         Instance = this;
     }
     private int _currentDay;
-    private int _dailyMoneyWon;
-    private int _dailyMoneyLost;
-    private int _dayTotalMoney; //les 3 a afficher a la fin du jour
     [SerializeField] private float _dayLength = 180f;
     [SerializeField] private TMP_Text _timerText;
     private float _timer;
@@ -39,9 +36,7 @@ public class GameManager : MonoBehaviour
 
     private void StartNewDay()
     {
-        _dailyMoneyWon = 0;
-        _dailyMoneyLost = 0;
-        _dayTotalMoney = 0;
+        MoneyManager.Instance.ResetDailyMoney();
         _timer = _dayLength;
         _currentDay += 1;
         _isPlaying = true;
