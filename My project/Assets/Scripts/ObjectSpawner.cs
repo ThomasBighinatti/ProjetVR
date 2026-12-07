@@ -9,8 +9,19 @@ public class ObjectSpawner : MonoBehaviour
     
     public bool isUnlocked = false;
 
+    private void OnEnable()
+    {
+        GameManager.Instance.onDayStart += StartDay;
+    }
+
+    private void OnDisable()
+    {
+        GameManager.Instance.onDayStart -= StartDay;
+    }
+
     private void StartDay()
     {
+        Debug.Log("caca");
         if (isUnlocked)
         {
             Instantiate(objectToSpawn, posToSpawn.position, Quaternion.identity);

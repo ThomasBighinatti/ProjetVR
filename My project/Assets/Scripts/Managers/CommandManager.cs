@@ -25,13 +25,7 @@ public class CommandManager : MonoBehaviour
     public TMP_Text commandText;
 
     private Command currentCommand;
-
-    private void Start()
-    {
-        CreateCommand();
-    }
     
-
     public void TryEndCommand()
     {
         if (ValidateCommand())

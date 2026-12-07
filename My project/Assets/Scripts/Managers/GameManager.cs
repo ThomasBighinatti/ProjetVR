@@ -20,6 +20,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private float _dayLength = 180f;
     [SerializeField] private TMP_Text _timerText;
     private float _timer;
+    public Action onDayStart = () =>{} ;
 
     public bool _isPlaying;
     
@@ -34,12 +35,17 @@ public class GameManager : MonoBehaviour
         DayTimer();
     }
 
-    private void StartNewDay()
+    public void StartNewDay()
     {
-        MoneyManager.Instance.ResetDailyMoney();
-        _timer = _dayLength;
-        _currentDay += 1;
-        _isPlaying = true;
+        if (!_isPlaying)
+        {
+            onDayStart?.Invoke();
+            CommandManager.instance.CreateCommand();
+            MoneyManager.Instance.ResetDailyMoney();
+            _timer = _dayLength;
+            _currentDay += 1;
+            _isPlaying = true;
+        }
     }
     
     private void EndDay() => _isPlaying = false;
