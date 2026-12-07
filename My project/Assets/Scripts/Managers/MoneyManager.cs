@@ -16,6 +16,7 @@ public class MoneyManager : MonoBehaviour
 
     private int moneyGainPerDay;
     private int moneyLosePerDay;
+    private int totalMoneyPerDay;
 
     private int _oldMoney;
     private int _money;
@@ -45,4 +46,10 @@ public class MoneyManager : MonoBehaviour
         return (amount <= _money);
     }
     
+    public void ResetDailyMoney()
+    {
+        moneyLosePerDay = 0;
+        moneyGainPerDay = 0;
+        totalMoneyPerDay = 0;
+    }
 }

@@ -73,10 +73,13 @@ public class CartonManager : MonoBehaviour
         _pool.Release(box);
     } 
     
-    public void OnButtonPressed() //la c'est a toi de faire jewbuzz
+    public void OnButtonPressed()
     {
         if (_isBusy) return;
+        
         StartCoroutine(CycleRoutine());
+        
+        
     }
     
     
@@ -88,6 +91,7 @@ public class CartonManager : MonoBehaviour
         yield return MoveBox(currentBox, endPoint.position);
         
         DespawnBox(currentBox);
+        
         
         currentBox = SpawnBox(spawnPoint.position);
         yield return MoveBox(currentBox, restPoint.position);

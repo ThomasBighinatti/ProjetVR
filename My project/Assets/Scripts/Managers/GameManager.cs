@@ -1,32 +1,31 @@
 using System;
+using TMPro;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
-    public static GameManager instance;
+    public static GameManager Instance;
 
     private void Awake()
     {
-        if (instance != null)
+        if (Instance != null)
         {
             Destroy(this);
             return;
         }
 
-        instance = this;
+        Instance = this;
     }
     private int _currentDay;
-    private int _dailyMoneyWon;
-    private int _dailyMoneyLost;
-    private int _dayTotalMoney;
     [SerializeField] private float _dayLength = 180f;
+    [SerializeField] private TMP_Text _timerText;
     private float _timer;
 
-    private bool _isPlaying;
+    public bool _isPlaying;
     
     private void Start()
     {
-        _timer = 0f;
+        _timer = _dayLength;
         _isPlaying = false;
     }
 
@@ -37,10 +36,8 @@ public class GameManager : MonoBehaviour
 
     private void StartNewDay()
     {
-        _dailyMoneyWon = 0;
-        _dailyMoneyLost = 0;
-        _dayTotalMoney = 0;
-        _timer = 0f;
+        MoneyManager.Instance.ResetDailyMoney();
+        _timer = _dayLength;
         _currentDay += 1;
         _isPlaying = true;
     }
@@ -53,9 +50,9 @@ public class GameManager : MonoBehaviour
         if (!_isPlaying)
             return;
         
-        _timer += Time.deltaTime;
-
-        if (_timer > _dayLength)
+        _timer -= Time.deltaTime;
+        _timerText.text = "Fin du service dans : " + _timer.ToString("F0") ;
+        if (_timer < 0f)
         {
             Debug.Log("Time out!");
             EndDay();
