@@ -39,6 +39,10 @@ public class MoneyManager : MonoBehaviour
     
     public void AddMoney(int amount) => money += amount;
     public void RemoveMoney(int amount) => money -= amount;
-    public void SetMoney(int amount) => money = amount;
+
+    public bool IsMoneyAvailable(int amount)
+    {
+        return (amount <= _money);
+    }
     
 }
