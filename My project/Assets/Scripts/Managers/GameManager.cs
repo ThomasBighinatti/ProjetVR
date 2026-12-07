@@ -21,6 +21,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private TMP_Text _timerText;
     private float _timer;
     public Action onDayStart = () =>{} ;
+    public Action onDayEnd = () => { };
 
     public bool _isPlaying;
     
@@ -47,8 +48,12 @@ public class GameManager : MonoBehaviour
             _isPlaying = true;
         }
     }
-    
-    private void EndDay() => _isPlaying = false;
+
+    private void EndDay()
+    {
+        _isPlaying = false;
+        onDayEnd?.Invoke();
+    }
 
 
     private void DayTimer()
