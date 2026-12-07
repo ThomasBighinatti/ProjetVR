@@ -76,8 +76,10 @@ public class CartonManager : MonoBehaviour
     public void OnButtonPressed()
     {
         if (_isBusy) return;
-        if (!GameManager.Instance._isPlaying) return; //fait rien si la journée est finie
+        
         StartCoroutine(CycleRoutine());
+        
+        
     }
     
     
@@ -89,6 +91,7 @@ public class CartonManager : MonoBehaviour
         yield return MoveBox(currentBox, endPoint.position);
         
         DespawnBox(currentBox);
+        
         
         currentBox = SpawnBox(spawnPoint.position);
         yield return MoveBox(currentBox, restPoint.position);

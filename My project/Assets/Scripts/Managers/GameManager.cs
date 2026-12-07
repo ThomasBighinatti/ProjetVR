@@ -51,14 +51,12 @@ public class GameManager : MonoBehaviour
             return;
         
         _timer -= Time.deltaTime;
-        _timerText.text = _timer.ToString("F0") + " Secondes restantes";
+        _timerText.text = "Fin du service dans : " + _timer.ToString("F0") ;
         if (_timer < 0f)
         {
             Debug.Log("Time out!");
             EndDay();
         }
     }
-    
-    
     
 }
