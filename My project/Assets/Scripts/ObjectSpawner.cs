@@ -21,9 +21,12 @@ public class ObjectSpawner : MonoBehaviour
 
     private void StartDay()
     {
-        Debug.Log("caca");
         if (isUnlocked)
         {
+            if (!CommandManager.instance.listPossibleObjects.Contains(objectToSpawn.GetComponent<BaseObject>().objectData) && objectToSpawn.GetComponent<BaseObject>() is not SecurityObject)
+            {
+                CommandManager.instance.listPossibleObjects.Add(objectToSpawn.GetComponent<BaseObject>().objectData);
+            }
             Instantiate(objectToSpawn, posToSpawn.position, Quaternion.identity);
         }
     }
@@ -31,9 +34,9 @@ public class ObjectSpawner : MonoBehaviour
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.GetComponent<BaseObject>())
+        if (other.GetComponent<BaseObject>() )
         {
-            if (!other.GetComponent<BaseObject>().hasExited)
+            if (!other.GetComponent<BaseObject>().hasExited && other.GetComponent<BaseObject>().objectData == objectToSpawn.GetComponent<BaseObject>().objectData)
             {
                 other.GetComponent<BaseObject>().hasExited = true;
                 Instantiate(objectToSpawn, posToSpawn.position, Quaternion.identity);

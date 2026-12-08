@@ -21,7 +21,7 @@ public class CommandManager : MonoBehaviour
 
     [SerializeField] private float waitForNextCommandTime = 1f;
 
-    [SerializeField] private List<ObjectData> listPossibleObjects;
+    public List<ObjectData> listPossibleObjects;
     public TMP_Text commandText;
 
     private Command currentCommand;
