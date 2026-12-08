@@ -21,7 +21,6 @@ public class ObjectSpawner : MonoBehaviour
 
     private void StartDay()
     {
-        Debug.Log("caca");
         if (isUnlocked)
         {
             Instantiate(objectToSpawn, posToSpawn.position, Quaternion.identity);
