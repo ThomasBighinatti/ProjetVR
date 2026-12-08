@@ -15,6 +15,7 @@ public class CommandManager : MonoBehaviour
         if (instance != null)
         {
             Destroy(this);
+            return; //jb tu sais toujours pas faire de singleton
         }
         instance = this; 
     }
@@ -38,9 +39,12 @@ public class CommandManager : MonoBehaviour
             commandText.text = "Commande ratée...";
         }
 
+        currentCommand = null; // commande terminée donc on  peut pas la refaire
+
         if (GameManager.Instance._isPlaying)
             StartCoroutine(WaitForNextCommand());
-        else Debug.Log("Journée terminée");
+        else
+            Debug.Log("Journée terminée");
         
     }
 
@@ -48,7 +52,8 @@ public class CommandManager : MonoBehaviour
     {
         yield return new WaitForSeconds(waitForNextCommandTime);
         commandText.text = "";
-        CreateCommand();
+        if (GameManager.Instance._isPlaying)
+            CreateCommand();
     }
 
     public void CreateCommand()
@@ -58,6 +63,7 @@ public class CommandManager : MonoBehaviour
 
     private List<ObjectData> GenerateRandomCommand()
     {
+        commandText.text = ""; //reset le texte
         List<ObjectData> listCommand = new List<ObjectData>();
         int taille = Random.Range(3, 6);
         for (int i = 0; i < taille; i++)
