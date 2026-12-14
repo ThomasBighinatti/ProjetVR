@@ -53,6 +53,7 @@ public class GameManager : MonoBehaviour
     {
         _isPlaying = false;
         onDayEnd?.Invoke();
+        CheckWinOrLose();
     }
 
 
@@ -69,5 +70,17 @@ public class GameManager : MonoBehaviour
             EndDay();
         }
     }
-    
+
+    private void CheckWinOrLose()
+    {
+        if (!MoneyManager.Instance.CheckNewQuota())
+        {
+            Lose();
+        }
+    }
+
+    private void Lose()
+    {
+        
+    }
 }

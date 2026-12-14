@@ -13,7 +13,11 @@ public class MoneyManager : MonoBehaviour
     }
 
     [SerializeField] private TMP_Text moneyText;
+    [SerializeField] private TMP_Text quotaText;
+    [SerializeField] private int firstQuota;
+    private float currentQuota;
 
+    [SerializeField] private int startingDayMoney = 50;
     private int moneyGainPerDay;
     private int moneyLosePerDay;
     private int totalMoneyPerDay;
@@ -51,5 +55,18 @@ public class MoneyManager : MonoBehaviour
         moneyLosePerDay = 0;
         moneyGainPerDay = 0;
         totalMoneyPerDay = 0;
+    }
+
+    public bool CheckNewQuota()
+    {
+        float newQuota = (float)totalMoneyPerDay / startingDayMoney;
+        if (newQuota >= currentQuota)
+        {
+            currentQuota = newQuota;
+            quotaText.text = "Quota à atteidre : " + currentQuota;
+            return true;
+        }
+
+        return false;
     }
 }

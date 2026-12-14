@@ -1,10 +1,13 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
+using Object = UnityEngine.Object;
 
 public class ObjectSpawner : MonoBehaviour
 {
     [SerializeField] private GameObject objectToSpawn;
     [SerializeField] private Transform posToSpawn;
+    public List<ObjectSpawner> SecurityObjectSpawners;
     public int priceToUnlock;
     
     public bool isUnlocked = false;
