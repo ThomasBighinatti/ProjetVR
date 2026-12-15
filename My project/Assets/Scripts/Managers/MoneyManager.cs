@@ -38,7 +38,7 @@ public class MoneyManager : MonoBehaviour
                 moneyLosePerDay += value - _money;
             }
             _money = value;
-            moneyText.text = "Argent : " + _money;
+            UIManager.instance.UpdateMoneyUI(_money);
         }
     }
     
@@ -63,7 +63,7 @@ public class MoneyManager : MonoBehaviour
         if (newQuota >= currentQuota)
         {
             currentQuota = newQuota;
-            quotaText.text = "Quota à atteidre : " + currentQuota;
+            UIManager.instance.UpdateQuotaUI(currentQuota * _money);
             return true;
         }
 

@@ -66,10 +66,12 @@ public class CommandManager : MonoBehaviour
             listCommand.Add(listPossibleObjects[randomObject]);
         }
 
+        List<string> commandToDisplay = new List<string>();
         foreach (var objects in listCommand)
         {
-            commandText.text += objects.objectID + "\n";
+            commandToDisplay.Add(objects.objectID);
         }
+        UIManager.instance.UpdateCommandUI(commandToDisplay);
         return listCommand;
     }
 

@@ -4,7 +4,7 @@ using UnityEngine;
 public class Command 
 {
     public int totalCommandprofit;
-    [SerializeField] public Dictionary<string, int> objectsIDCount = new Dictionary<string, int>();    
+    public Dictionary<string, int> objectsIDCount = new Dictionary<string, int>();    
     
     public Command(List<ObjectData> listObjects)
     {
