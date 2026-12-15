@@ -8,12 +8,12 @@ public class BaseObject : MonoBehaviour
 
     private void OnEnable()
     {
-        GameManager.Instance.onDayEnd += AutoDestroy;
+        GameManager.Instance.onDayStart += AutoDestroy;
     }
 
     private void OnDisable()
     {
-        GameManager.Instance.onDayEnd -= AutoDestroy;
+        GameManager.Instance.onDayStart -= AutoDestroy;
     }
 
 
