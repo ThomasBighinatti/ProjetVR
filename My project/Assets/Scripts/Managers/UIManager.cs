@@ -5,13 +5,22 @@ using UnityEngine;
 
 public class UIManager : MonoBehaviour
 {
+    [Header("UI Refs")]
     [SerializeField] private GameObject gameplayUI;
     [SerializeField] private GameObject loseUI;
-
-
     [SerializeField] private TMP_Text commandText;
     [SerializeField] private TMP_Text moneyText;
     [SerializeField] private TMP_Text quotaText;
+
+    [Header("Game UI placements")]
+    [SerializeField] private Vector3 gameCommandUIPlacements;
+    [SerializeField] private Vector3 gameMoneyUIPlacements;
+    [SerializeField] private Vector3 gameQuotaUIPlacements;
+    
+    [Header("End day UI placements")]
+    [SerializeField] private Vector3 endDayCommandUIPlacements;
+    [SerializeField] private Vector3 endDayMoneyUIPlacements;
+    [SerializeField] private Vector3 endDayQuotaUIPlacements;
 
     public static UIManager instance;
     
@@ -24,6 +33,18 @@ public class UIManager : MonoBehaviour
         }
 
         instance = this;
+    }
+
+    private void OnEnable()
+    {
+        GameManager.Instance.onDayEnd += MoveUIToEndDay;
+        GameManager.Instance.onDayStart += MoveUIToStartDay;
+    }
+
+    private void OnDisable()
+    {
+        GameManager.Instance.onDayEnd -= MoveUIToEndDay;
+        GameManager.Instance.onDayStart -= MoveUIToStartDay;
     }
 
     public void switchActiveUI()
@@ -49,6 +70,26 @@ public class UIManager : MonoBehaviour
     public void UpdateQuotaUI(float newQuota)
     {
         quotaText.text = "Quota a remplir : " + newQuota;
+    }
+
+    private void MoveUIToStartDay()
+    {
+        commandText.rectTransform.anchoredPosition = gameCommandUIPlacements;
+        moneyText.rectTransform.anchoredPosition = gameMoneyUIPlacements;
+        quotaText.rectTransform.anchoredPosition = gameQuotaUIPlacements;
+        
+        
+        Debug.Log("Journée commencée " + name);
+    }
+    
+    private void MoveUIToEndDay()
+    {
+        commandText.rectTransform.anchoredPosition = endDayCommandUIPlacements;
+        moneyText.rectTransform.anchoredPosition = endDayMoneyUIPlacements;
+        quotaText.rectTransform.anchoredPosition = endDayQuotaUIPlacements;
+        
+        
+        Debug.Log("Journée terminée " + name);
     }
     
     
