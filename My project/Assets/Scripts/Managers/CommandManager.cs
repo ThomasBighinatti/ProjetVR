@@ -38,7 +38,7 @@ public class CommandManager : MonoBehaviour
             commandText.text = "Commande ratée...";
         }
 
-        if (GameManager.Instance._isPlaying)
+        if (GameManager.Instance.State == GameState.Playing)
             StartCoroutine(WaitForNextCommand());
         else Debug.Log("Journée terminée");
         

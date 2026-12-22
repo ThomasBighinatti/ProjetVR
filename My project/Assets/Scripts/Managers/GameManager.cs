@@ -2,6 +2,13 @@ using System;
 using TMPro;
 using UnityEngine;
 
+public enum GameState
+{
+    Waiting,
+    Playing,
+    Lost
+}
+
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
@@ -23,12 +30,13 @@ public class GameManager : MonoBehaviour
     public Action onDayStart = () =>{} ;
     public Action onDayEnd = () => { };
 
-    public bool _isPlaying;
+    public GameState State { get; private set; }
+
     
     private void Start()
     {
         _timer = _dayLength;
-        _isPlaying = false;
+        State = GameState.Waiting;
     }
 
     private void Update()
@@ -38,20 +46,21 @@ public class GameManager : MonoBehaviour
 
     public void StartNewDay()
     {
-        if (!_isPlaying)
+        if (State == GameState.Waiting)
+
         {
             onDayStart?.Invoke();
             CommandManager.instance.CreateCommand();
             MoneyManager.Instance.ResetDailyMoney();
             _timer = _dayLength;
             _currentDay += 1;
-            _isPlaying = true;
+            State = GameState.Playing;
         }
     }
 
     private void EndDay()
     {
-        _isPlaying = false;
+        State = GameState.Waiting;
         onDayEnd?.Invoke();
         CheckWinOrLose();
     }
@@ -59,7 +68,7 @@ public class GameManager : MonoBehaviour
 
     private void DayTimer()
     {
-        if (!_isPlaying)
+        if (State != GameState.Playing)
             return;
         
         _timer -= Time.deltaTime;
