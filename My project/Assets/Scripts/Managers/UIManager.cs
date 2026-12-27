@@ -11,14 +11,13 @@ public class UIManager : MonoBehaviour
     [SerializeField] private TMP_Text commandText;
     [SerializeField] private TMP_Text moneyText;
     [SerializeField] private TMP_Text quotaText;
+    [SerializeField] private GameObject commandTextWholeRef;
 
     [Header("Game UI placements")]
-    [SerializeField] private Vector3 gameCommandUIPlacements;
     [SerializeField] private Vector3 gameMoneyUIPlacements;
     [SerializeField] private Vector3 gameQuotaUIPlacements;
     
     [Header("End day UI placements")]
-    [SerializeField] private Vector3 endDayCommandUIPlacements;
     [SerializeField] private Vector3 endDayMoneyUIPlacements;
     [SerializeField] private Vector3 endDayQuotaUIPlacements;
 
@@ -47,12 +46,6 @@ public class UIManager : MonoBehaviour
         GameManager.Instance.onDayStart -= MoveUIToStartDay;
     }
 
-    public void switchActiveUI()
-    {
-        loseUI.SetActive(!loseUI.activeSelf);
-        gameplayUI.SetActive(!gameplayUI.activeSelf);
-    }
-
     public void UpdateCommandUI(List<string> newCommand)
     {
         commandText.text = newCommand[0] + "\n";
@@ -74,7 +67,7 @@ public class UIManager : MonoBehaviour
 
     private void MoveUIToStartDay()
     {
-        commandText.rectTransform.anchoredPosition = gameCommandUIPlacements;
+        commandTextWholeRef.SetActive(true);
         moneyText.rectTransform.anchoredPosition = gameMoneyUIPlacements;
         quotaText.rectTransform.anchoredPosition = gameQuotaUIPlacements;
         
@@ -84,7 +77,7 @@ public class UIManager : MonoBehaviour
     
     private void MoveUIToEndDay()
     {
-        commandText.rectTransform.anchoredPosition = endDayCommandUIPlacements;
+        commandTextWholeRef.SetActive(false);
         moneyText.rectTransform.anchoredPosition = endDayMoneyUIPlacements;
         quotaText.rectTransform.anchoredPosition = endDayQuotaUIPlacements;
         

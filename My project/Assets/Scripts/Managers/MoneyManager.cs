@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 
@@ -14,7 +15,7 @@ public class MoneyManager : MonoBehaviour
 
     [SerializeField] private TMP_Text moneyText;
     [SerializeField] private TMP_Text quotaText;
-    [SerializeField] private int firstQuota;
+    [SerializeField] private float firstQuota;
     private float currentQuota;
 
     [SerializeField] private int startingDayMoney = 50;
@@ -41,7 +42,15 @@ public class MoneyManager : MonoBehaviour
             UIManager.instance.UpdateMoneyUI(_money);
         }
     }
-    
+
+    private void Start()
+    {
+        _money = startingDayMoney;
+        currentQuota = firstQuota;
+        UIManager.instance.UpdateMoneyUI(_money);
+        UIManager.instance.UpdateQuotaUI(currentQuota * _money);
+    }
+
     public void AddMoney(int amount) => money += amount;
     public void RemoveMoney(int amount) => money -= amount;
 
@@ -59,10 +68,12 @@ public class MoneyManager : MonoBehaviour
 
     public bool CheckNewQuota()
     {
-        float newQuota = (float)totalMoneyPerDay / startingDayMoney;
+        float newQuota = (float)money/ startingDayMoney;
+        Debug.Log(newQuota);
         if (newQuota >= currentQuota)
         {
-            currentQuota = newQuota;
+            Debug.Log("journée bien");
+            currentQuota = (int)newQuota;
             UIManager.instance.UpdateQuotaUI(currentQuota * _money);
             return true;
         }
