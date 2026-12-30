@@ -38,12 +38,20 @@ public class UIManager : MonoBehaviour
     {
         GameManager.Instance.onDayEnd += MoveUIToEndDay;
         GameManager.Instance.onDayStart += MoveUIToStartDay;
+        GameManager.Instance.onRestartGame += MoveUIToEndDay;
     }
 
     private void OnDisable()
     {
         GameManager.Instance.onDayEnd -= MoveUIToEndDay;
         GameManager.Instance.onDayStart -= MoveUIToStartDay;
+        GameManager.Instance.onRestartGame += MoveUIToEndDay;
+    }
+
+    public void SwitchActiveUi(bool value)
+    {
+        gameplayUI.SetActive(value);
+        loseUI.SetActive(!value);
     }
 
     public void UpdateCommandUI(List<string> newCommand)

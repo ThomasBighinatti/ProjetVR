@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1001 &3908611372189271071
+--- !u!1001 &2740466538908325935
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -10,15 +10,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 3af8e4fc050b13e4f9829b4b98bfc919, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.13
+      value: 0.08
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3af8e4fc050b13e4f9829b4b98bfc919, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.13
+      value: 0.08
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3af8e4fc050b13e4f9829b4b98bfc919, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.13
+      value: 0.08
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3af8e4fc050b13e4f9829b4b98bfc919, type: 3}
       propertyPath: m_LocalPosition.x
@@ -74,29 +74,29 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 3af8e4fc050b13e4f9829b4b98bfc919, type: 3}
       insertIndex: -1
-      addedObject: {fileID: -5581999114526582846}
+      addedObject: {fileID: 1178759202858829073}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 3af8e4fc050b13e4f9829b4b98bfc919, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 6164967408029750577}
+      addedObject: {fileID: 2789689509638156639}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 3af8e4fc050b13e4f9829b4b98bfc919, type: 3}
       insertIndex: -1
-      addedObject: {fileID: -6088294450872194305}
+      addedObject: {fileID: 5895638111629652870}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 3af8e4fc050b13e4f9829b4b98bfc919, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1974370654198016212}
+      addedObject: {fileID: 6262788526275604528}
   m_SourcePrefab: {fileID: 100100000, guid: 3af8e4fc050b13e4f9829b4b98bfc919, type: 3}
---- !u!1 &4251191908873402702 stripped
+--- !u!1 &3083134086394717566 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 3af8e4fc050b13e4f9829b4b98bfc919, type: 3}
-  m_PrefabInstance: {fileID: 3908611372189271071}
+  m_PrefabInstance: {fileID: 2740466538908325935}
   m_PrefabAsset: {fileID: 0}
---- !u!54 &-5581999114526582846
+--- !u!54 &1178759202858829073
 Rigidbody:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4251191908873402702}
+  m_GameObject: {fileID: 3083134086394717566}
   serializedVersion: 5
   m_Mass: 1
   m_LinearDamping: 0
@@ -117,13 +117,13 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!114 &6164967408029750577
+--- !u!114 &2789689509638156639
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4251191908873402702}
+  m_GameObject: {fileID: 3083134086394717566}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0ad34abafad169848a38072baa96cdb2, type: 3}
@@ -247,13 +247,27 @@ MonoBehaviour:
   m_LimitAngularVelocity: 0
   m_MaxLinearVelocityDelta: 10
   m_MaxAngularVelocityDelta: 20
---- !u!64 &-6088294450872194305
-MeshCollider:
+--- !u!114 &5895638111629652870
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4251191908873402702}
+  m_GameObject: {fileID: 3083134086394717566}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f9f45c90a79d8c44a88c3f40e4cbfa4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Jerrycan
+  objectData: {fileID: 11400000, guid: 62f507ce4f1cf7c4392a869751d2827a, type: 2}
+  hasExited: 0
+--- !u!65 &6262788526275604528
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3083134086394717566}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -265,21 +279,6 @@ MeshCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 0}
---- !u!114 &1974370654198016212
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4251191908873402702}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1f9f45c90a79d8c44a88c3f40e4cbfa4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Jerrycan
-  objectData: {fileID: 11400000, guid: 62f507ce4f1cf7c4392a869751d2827a, type: 2}
-  hasExited: 0
+  serializedVersion: 3
+  m_Size: {x: 0.79310447, y: 2.3249342, z: 1.345436}
+  m_Center: {x: 0.012096763, y: 0.7171828, z: -0.088113666}

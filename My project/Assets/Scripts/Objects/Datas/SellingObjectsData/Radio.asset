@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Radio
   m_EditorClassIdentifier: Assembly-CSharp::ObjectData
   price: 15
-  profit: 10
-  types: 00000000i
+  profit: 20
+  types: 0000000002000000i
   objectID: Radio

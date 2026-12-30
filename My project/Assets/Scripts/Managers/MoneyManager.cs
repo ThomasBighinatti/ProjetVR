@@ -18,10 +18,8 @@ public class MoneyManager : MonoBehaviour
     [SerializeField] private float firstQuota;
     private float currentQuota;
 
-    [SerializeField] private int startingDayMoney = 50;
-    private int moneyGainPerDay;
-    private int moneyLosePerDay;
-    private int totalMoneyPerDay;
+    [SerializeField] private int startingGameMoney = 50;
+    private int startingDayMoney;
 
     private int _oldMoney;
     private int _money;
@@ -30,22 +28,25 @@ public class MoneyManager : MonoBehaviour
         get => _money;
         set
         {
-            if (_money < value)
-            {
-                moneyGainPerDay += value - _money;
-            }
-            else
-            {
-                moneyLosePerDay += value - _money;
-            }
             _money = value;
             UIManager.instance.UpdateMoneyUI(_money);
         }
     }
 
+    private void OnEnable()
+    {
+        GameManager.Instance.onRestartGame += ResetMoneyValues;
+    }
+
+    private void OnDisable()
+    {
+        GameManager.Instance.onRestartGame -= ResetMoneyValues;
+    }
+
     private void Start()
     {
-        _money = startingDayMoney;
+        _money = startingGameMoney;
+        startingDayMoney = startingGameMoney;
         currentQuota = firstQuota;
         UIManager.instance.UpdateMoneyUI(_money);
         UIManager.instance.UpdateQuotaUI(currentQuota * _money);
@@ -59,25 +60,28 @@ public class MoneyManager : MonoBehaviour
         return (amount <= _money);
     }
     
-    public void ResetDailyMoney()
-    {
-        moneyLosePerDay = 0;
-        moneyGainPerDay = 0;
-        totalMoneyPerDay = 0;
-    }
-
     public bool CheckNewQuota()
     {
+        Debug.Log(money);
+        Debug.Log(startingDayMoney);
         float newQuota = (float)money/ startingDayMoney;
         Debug.Log(newQuota);
         if (newQuota >= currentQuota)
         {
             Debug.Log("journée bien");
-            currentQuota = (int)newQuota;
-            UIManager.instance.UpdateQuotaUI(currentQuota * _money);
+            currentQuota = newQuota;
+            startingDayMoney = money;
+            UIManager.instance.UpdateQuotaUI(currentQuota * money);
             return true;
         }
 
         return false;
+    }
+
+    private void ResetMoneyValues()
+    {
+        currentQuota = firstQuota;
+        startingDayMoney = startingGameMoney;
+        _money = startingGameMoney;
     }
 }

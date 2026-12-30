@@ -29,6 +29,7 @@ public class GameManager : MonoBehaviour
     private float _timer;
     public Action onDayStart = () =>{} ;
     public Action onDayEnd = () => { };
+    public Action onRestartGame = () => { };
 
     public GameState State { get; private set; }
 
@@ -51,10 +52,14 @@ public class GameManager : MonoBehaviour
         {
             onDayStart?.Invoke();
             CommandManager.instance.CreateCommand();
-            MoneyManager.Instance.ResetDailyMoney();
             _timer = _dayLength;
             _currentDay += 1;
             State = GameState.Playing;
+        }
+        else if (State == GameState.Lost)
+        {
+            onRestartGame?.Invoke();
+            UIManager.instance.SwitchActiveUi(false);
         }
     }
 
@@ -90,6 +95,7 @@ public class GameManager : MonoBehaviour
 
     private void Lose()
     {
-        
+        State = GameState.Lost;
+        UIManager.instance.SwitchActiveUi(false);
     }
 }
