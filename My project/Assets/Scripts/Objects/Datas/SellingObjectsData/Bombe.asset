@@ -16,3 +16,4 @@ MonoBehaviour:
   profit: 35
   types: 01000000i
   objectID: Bombe
+  icon: {fileID: 21300000, guid: 7d3713f4d6ea2bb4292b430ef816121e, type: 3}

@@ -16,3 +16,4 @@ MonoBehaviour:
   profit: 0
   types: 00000000i
   objectID: 
+  icon: {fileID: 21300000, guid: d3e2a66f53070064092fb0b2506f61e3, type: 3}
