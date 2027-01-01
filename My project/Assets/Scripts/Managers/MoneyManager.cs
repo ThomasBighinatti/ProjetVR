@@ -71,7 +71,7 @@ public class MoneyManager : MonoBehaviour
             Debug.Log("journée bien");
             currentQuota = newQuota;
             startingDayMoney = money;
-            UIManager.instance.UpdateQuotaUI(currentQuota * money);
+            UIManager.instance.UpdateQuotaUI((int)(currentQuota * money));
             return true;
         }
 

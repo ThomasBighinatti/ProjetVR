@@ -28,6 +28,10 @@ public class CommandManager : MonoBehaviour
     
     public void TryEndCommand()
     {
+        if (GameManager.Instance.State != GameState.Playing)
+        {
+            return;
+        }
         if (ValidateCommand())
         {
             MoneyManager.Instance.AddMoney(currentCommand.totalCommandprofit);

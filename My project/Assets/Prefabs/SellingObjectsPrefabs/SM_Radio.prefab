@@ -281,5 +281,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b8effbf461d65041a0033a96ed10784, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Radio
-  objectData: {fileID: 0}
+  objectData: {fileID: 11400000, guid: 3eea183aa670cc142a6e31a670ace1e5, type: 2}
   hasExited: 0
