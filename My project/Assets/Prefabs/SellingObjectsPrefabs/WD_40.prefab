@@ -132,3 +132,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f67db4041fb1cdf42945a0295b5e0620, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  objectData: {fileID: 11400000, guid: 045cb05fc7fbbd74ebb4b3976868eeee, type: 2}
+  hasExited: 0
