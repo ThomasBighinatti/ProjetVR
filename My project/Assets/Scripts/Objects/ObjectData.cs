@@ -11,7 +11,8 @@ public class ObjectData : ScriptableObject
     {
         Breakable,
         Explosive,
-        Flammable
+        Flammable,
+        Pressure
     }
 
     public List<Type> types;
