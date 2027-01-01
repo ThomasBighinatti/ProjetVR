@@ -16,3 +16,4 @@ MonoBehaviour:
   profit: 20
   types: 0000000002000000i
   objectID: Radio
+  icon: {fileID: 21300000, guid: 368950668edead342bd9fa9bb18a8553, type: 3}

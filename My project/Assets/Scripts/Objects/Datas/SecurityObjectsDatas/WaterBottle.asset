@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3064bd6ca4065348a8f34aa5f15ccbb, type: 3}
   m_Name: WaterBottle
   m_EditorClassIdentifier: Assembly-CSharp::ObjectData
-  cost: 0
   price: 0
+  profit: 0
   types: 02000000i
+  objectID: 
+  icon: {fileID: 21300000, guid: 89e02cdbf4af71641bc6cf57bb4900a3, type: 3}

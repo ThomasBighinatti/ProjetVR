@@ -16,4 +16,5 @@ public class ObjectData : ScriptableObject
 
     public List<Type> types;
     public string objectID;
+    public Sprite icon;
 }
